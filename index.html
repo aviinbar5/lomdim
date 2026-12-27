@@ -353,7 +353,7 @@ function pic(){const p=$('pic');
 /* lesson */
 function step(){const c=cur(),s=c.steps[S.step];$('lt').textContent=c.n;$('count').textContent=`צעד ${S.step+1} מתוך ${c.steps.length}`;$('st').textContent=s[0];$('say').textContent=s[S.mode+1];
  $('mode').innerHTML=['הסבר','יותר פשוט','דוגמה'].map((t,i)=>`<button data-m="${i}" aria-pressed="${S.mode===i}">${t}</button>`).join('');$('mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();S.mode=+b.dataset.m;step();$('mode').children[S.mode].focus()});
- $('toread').hidden=!['clock','farm'].includes(c.id);$('prev').disabled=!S.step;$('next').textContent=S.step<c.steps.length-1?'הצעד הבא':'לשאלות';if(S.tab==='argue')pic();work()}
+ $('toread').hidden=true;$('prev').disabled=!S.step;$('next').textContent=S.step<c.steps.length-1?'הצעד הבא':'לשאלות';if(S.tab==='argue')pic();work()}
 function quiz(){$('quiz').innerHTML=cur().quiz.map((q,i)=>`<div class="q"><p class="big">${math(q[0])}</p><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-j="${j}"><bdi>${math(o)}</bdi></button>`).join('')}<button data-h="${i}" data-i="sound">הקראה</button></div>${tipHTML(QT[S.tab][i])}<p class="fb" role="status" id="fb${i}"></p></div>`).join('');
  $('quiz').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const q=cur().quiz[b.dataset.q],y=+b.dataset.j===q[2];const w=b.parentNode,rm=rec('q|'+S.tab+'|'+b.dataset.q,y);w.querySelectorAll('[data-j]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.toggle('y',x===b&&y);x.classList.toggle('n',x===b&&!y)});fb($('fb'+b.dataset.q),y?'ok':'bad',y?cheer(w.dataset.w?'again':'ok')+' '+q[3]:cheer('bad')+' '+QT[S.tab][b.dataset.q]+rm);if(!y)w.dataset.w=1});
  $('quiz').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const q=cur().quiz[b.dataset.h];speak(q[0]+' '+q[1].map((o,i)=>`אפשרות ${i+1}: ${o}.`).join(' '),b)})}
@@ -600,7 +600,7 @@ const qmath=s=>math(s.replace(/(\d+)\/(\d+) = \?\/(\d+)/,(_,a,b,c)=>`<bdi dir="l
 const bmath=s=>/^[\d\s×:+=?/,().-]+$/.test(s)?`<bdi dir="ltr">${math(s)}</bdi>`:math(s);
 const openF=k=>{S.film=k;S.fx=k;fsn=0;fm_='see';go('film')};
 const HELP={per:'b_per',area:'b_area',miss:'b_miss',frac:'b_exp'};
-function fgoT(){const g=FM[S.film][2]?.go;if(!g)return go(S.film);if(g.startsWith('gym:')){gy.t=g.slice(4);gy.q=null;return go('gym')}if(g==='read')S.rs=3;go(g)}
+function fgoT(){const g=FM[S.film][2]?.go;if(!g)return go(S.film);if(g.startsWith('gym:')){gy.t=g.slice(4);gy.q=null;return go('gym')}if(g==='read')return go({b_ans:'clock',b_chain:'farm'}[S.film]||'main');go(g)}
 /* second set of "how it is built" films */
 const half=(p,a,b,e)=>{const d=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...d),n=[-d[1]/l,d[0]/l];return p.map(q=>{const k=(q[0]-a[0])*n[0]+(q[1]-a[1])*n[1];return[q[0]-2*e*k*n[0],q[1]-2*e*k*n[1]]})};
 const axis=(a,b,c=VI)=>`<path d="M${a}L${b}" stroke="${c}" stroke-width="5" stroke-dasharray="12 9" fill="none"/>`;
